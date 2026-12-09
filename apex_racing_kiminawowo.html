@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>APEX//RACING — The Racing Line Experiment</title>
+<style>
+:root{--bg:#101820;--tx:#edf4f4;--mu:#aebdc3;--pn:#1d2b34;--bd:#40515b;--ac:#96e2a6;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f1f5f4;--tx:#13232b;--mu:#4a5b63;--pn:#e2eaea;--bd:#9fb0b6;--ac:#1f8a45;color-scheme:light}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:20px}
+h1{margin:0;font-size:28px}h2{font-size:17px;margin:18px 0 6px}p{color:var(--mu);line-height:1.5;margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:12px 0}label{display:grid;gap:4px;color:var(--mu);font-size:13px}
+input,select,button{font:inherit;color:var(--tx);border-radius:8px;padding:9px 11px;background:var(--pn);border:1px solid var(--bd)}input[type=color]{padding:2px;height:40px;width:54px}input[type=checkbox]{width:18px;height:18px}
+button{cursor:pointer;font-weight:650}button.p{background:#96e2a6;color:#10271b;border-color:#96e2a6}button:disabled,select:disabled,input:disabled{opacity:.5}
+.st>div{flex:1;min-width:110px;background:var(--pn);padding:10px 13px;border-radius:9px}.st small{display:block;color:var(--mu)}.st strong{font-size:22px;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--bd)}#status{min-height:24px;color:var(--ac)}
+#tlx{background:var(--pn);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:12px 0}#tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0}#tl input{width:100%}
+.sc{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}td,th{padding:8px;border-bottom:1px solid var(--bd);white-space:nowrap}
+</style>
+<style>
+:root{--bg:#080d13;--tx:#f2f5f7;--mu:#9ba9b4;--pn:#111c27;--bd:#293b49;--ac:#c7ff3d;color-scheme:dark}
+body{background:radial-gradient(ellipse at 75% 0%,#152432 0%,#080d13 52%);font-family:Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em}
+main{max-width:1320px;padding:34px 28px 24px}
+.game-header{display:flex;align-items:center;justify-content:space-between;padding:10px 0 22px;border-bottom:1px solid #263744}
+.brand-mark{display:flex;gap:13px;align-items:center}.brand-symbol{display:grid;place-items:center;width:42px;height:42px;background:var(--ac);color:#0a1116;font-size:25px;font-weight:950;font-style:italic;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+.brand-mark h1{font-size:22px;letter-spacing:.09em;font-weight:950}.brand-mark h1 span{color:var(--ac)}.brand-mark small{font-size:9px;letter-spacing:.24em;color:#93a3ad}
+.header-meta,.welcome-footer,.site-footer{font-size:10px;letter-spacing:.16em;color:#8fa0ac}.header-meta b{color:#536674;margin:0 8px}.live-dot,.eyebrow span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px #c7ff3d;margin-right:8px}
+.intro-copy{max-width:760px;margin:18px 0 26px;font-size:13px}
+h2{font-size:18px}.section-kicker{font-size:10px;letter-spacing:.2em;color:var(--ac);font-weight:850;margin-bottom:8px}.section-title{font-size:21px;margin:0 0 14px;letter-spacing:-.03em}
+.setup-panel,.telemetry-panel,.track-panel,.credits-panel{background:linear-gradient(135deg,rgba(19,32,44,.96),rgba(12,21,30,.96));border:1px solid #2a3d4c;border-radius:15px;padding:20px 22px;margin:16px 0;box-shadow:0 16px 40px #0003}
+.row{gap:13px}.row label{color:#aab8c2;font-size:11px;letter-spacing:.04em}
+input,select,button{border-radius:8px;background:#0a141e;border-color:#344957;font-size:13px}input,select{min-height:39px}
+button{transition:transform .18s,border-color .18s,background .18s}button:hover{transform:translateY(-1px);border-color:var(--ac)}
+button.p{background:var(--ac);color:#10170a;border-color:var(--ac);font-weight:900;letter-spacing:.05em}
+.st{margin:12px 0 0}.st>div{background:#0a141e;border:1px solid #263b49;border-radius:10px;padding:13px 15px}.st small{font-size:10px;letter-spacing:.09em;text-transform:uppercase}.st strong{font-size:25px;color:#f4f7f8}
+canvas{border-radius:10px;border:1px solid #3a5260;box-shadow:0 12px 34px #0005}
+#status{font-size:12px;font-weight:700;letter-spacing:.03em;padding:10px 12px;background:#0a141e;border-left:3px solid var(--ac);border-radius:4px}
+.control-hint,.protocol-note{font-size:12px}.control-hint b,.protocol-note b{color:#e9f2f4}
+#tlx{background:#111e29;border:1px solid #344957;border-radius:12px;padding:18px}#tlx button{margin-top:8px}
+h2{letter-spacing:-.02em}
+.credits-panel{display:flex;justify-content:space-between;align-items:center;gap:25px;margin-top:28px}.credits-panel h2{font-size:25px;margin:4px 0}.credits-panel p{font-size:12px}
+.credits-right{display:grid;gap:5px;text-align:right}.credits-right span{font-size:9px;letter-spacing:.18em;color:var(--ac)}.credits-right strong{font-size:13px;letter-spacing:.1em}.credits-right small{font-size:10px;color:var(--mu);max-width:360px}
+.site-footer{display:flex;justify-content:space-between;gap:12px;padding:18px 2px 4px;font-size:9px}
+.welcome-screen{min-height:100vh;position:relative;overflow:hidden;padding:38px clamp(22px,6vw,96px) 22px;background:radial-gradient(ellipse at 75% 45%,#1c3441 0%,#0d1822 35%,#080d13 75%);display:flex;flex-direction:column;justify-content:space-between}
+.welcome-screen:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(#91a6b522 1px,transparent 1px),linear-gradient(90deg,#91a6b522 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(90deg,black,transparent)}
+.welcome-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1280px;width:100%;margin:auto;min-height:78vh}
+.welcome-copy{padding:50px 0}.eyebrow{font-size:10px;letter-spacing:.22em;color:#b7c4cc;font-weight:800}.hero-title{font-size:clamp(54px,8vw,112px);line-height:.88;font-weight:1000;letter-spacing:-.085em;margin:28px 0 22px}.hero-title em{font-style:normal;color:var(--ac);text-shadow:0 0 35px #c7ff3d22}
+.hero-desc{max-width:420px;font-size:14px;line-height:1.8;color:#aab8c2}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 46px}
+.menu-primary,.menu-secondary{padding:15px 20px;font-size:11px;letter-spacing:.1em;font-weight:900}.menu-primary{background:var(--ac);color:#0a1116;border-color:var(--ac);min-width:210px}.menu-primary span{font-size:16px;margin-left:18px}.menu-secondary{background:transparent;border-color:#526575;color:#dce5e9}
+.hero-credit{font-size:9px;letter-spacing:.2em;color:#81929d}.hero-credit strong{color:#f0f4f5;margin-left:7px}
+.hero-art{height:min(66vh,570px);min-height:350px;position:relative;display:grid;place-items:center;overflow:hidden}
+.art-ring{position:absolute;border:1px solid #8fa5b522;border-radius:50%;transform:rotate(-22deg)}.ring-one{width:85%;height:52%}.ring-two{width:110%;height:75%;border-style:dashed}
+.art-car{width:65%;height:100px;position:relative;transform:rotate(-24deg);filter:drop-shadow(0 22px 28px #0009)}
+.art-car:before{content:"";position:absolute;inset:13px 0;background:linear-gradient(90deg,#d7e1e5,#71838c 30%,#192a35 65%,#c7ff3d);clip-path:polygon(0 42%,18% 23%,34% 0,72% 0,89% 26%,100% 42%,96% 78%,70% 100%,25% 100%,4% 77%)}
+.art-car:after{content:"";position:absolute;left:29%;right:23%;top:23px;height:52px;background:linear-gradient(120deg,#14232e,#425a66);clip-path:polygon(12% 0,85% 0,100% 100%,0 100%)}
+.art-car span{position:absolute;z-index:2;left:43%;top:4px;width:16%;height:91px;background:#101b24;border:2px solid #91a5ad;border-radius:40%}
+.art-line{position:absolute;width:125%;height:2px;background:linear-gradient(90deg,transparent,var(--ac),transparent);transform:rotate(-24deg);box-shadow:0 0 20px #c7ff3d}
+.art-label{position:absolute;font-size:9px;letter-spacing:.2em;color:#9eb0bb}.art-label b{color:var(--ac);margin-left:10px}.label-top{top:18%;right:5%}.label-bottom{bottom:16%;left:4%}.art-coordinate{position:absolute;right:9%;bottom:25%;font-size:9px;line-height:1.7;color:#7d919d;letter-spacing:.15em}
+.art-cross{position:absolute;width:13px;height:13px}.art-cross:before,.art-cross:after{content:"";position:absolute;background:var(--ac)}.art-cross:before{width:13px;height:1px;top:6px}.art-cross:after{height:13px;width:1px;left:6px}.cross-a{top:25%;left:12%}.cross-b{bottom:24%;right:12%}
+.welcome-footer{position:relative;z-index:1;display:flex;justify-content:space-between;border-top:1px solid #344653;padding-top:17px}
+.welcome-footer b{color:var(--ac);margin-left:8px}
+.how-panel{position:fixed;z-index:5;right:clamp(15px,5vw,70px);top:50%;transform:translateY(-50%);width:min(430px,calc(100vw - 30px));padding:28px;background:#101e29;border:1px solid #526575;border-radius:14px;box-shadow:0 25px 100px #000b}
+.how-panel h2{font-size:27px;margin:8px 0 18px}.panel-close{position:absolute;right:14px;top:12px;background:transparent;border:0;font-size:25px}.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.brief-grid p{display:flex;justify-content:space-between;padding:11px;background:#0a141e;border:1px solid #293d4b;border-radius:7px;margin:0}.brief-grid b{color:var(--ac)}.brief-grid span{font-size:12px}.brief-note{font-size:12px;line-height:1.7;margin:16px 0 20px}
+[hidden]{display:none!important}
+@media(max-width:760px){main{padding:20px 14px}.welcome-screen{padding:22px 20px 18px}.welcome-grid{grid-template-columns:1fr;min-height:unset}.welcome-copy{padding:55px 0 10px}.hero-title{font-size:clamp(54px,15vw,84px)}.hero-art{height:34vh;min-height:230px}.welcome-footer{font-size:8px}.header-meta{font-size:8px}.credits-panel{display:block}.credits-right{text-align:left;margin-top:18px}.site-footer{flex-direction:column}.brand-mark h1{font-size:18px}}
+</style>
+</head><body>
+<section id="welcome" class="welcome-screen" aria-label="Menu utama">
+  <div class="welcome-grid">
+    <div class="welcome-copy">
+      <div class="eyebrow"><span></span> SIMULASI EKSPERIMEN • 2D RACING</div>
+      <div class="hero-title">FIND YOUR<br><em>RACING LINE.</em></div>
+      <p class="hero-desc">Kuasai setiap tikungan. Ikuti racing line. Buktikan performamu di lintasan.</p>
+      <div class="hero-actions">
+        <button class="menu-primary" id="enterGame">MULAI EKSPERIMEN <span>↗</span></button>
+        <button class="menu-secondary" id="howToPlay">CARA BERMAIN</button>
+      </div>
+      <div class="hero-credit">DEVELOPED BY <strong>KELOMPOK KIMINAWOWO</strong></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+      <div class="art-cross cross-a"></div><div class="art-cross cross-b"></div>
+      <div class="art-car"><span></span></div>
+      <div class="art-line"></div>
+      <div class="art-label label-top">APEX CONTROL <b>01</b></div>
+      <div class="art-label label-bottom">PRECISION / SPEED / FOCUS</div>
+      <div class="art-coordinate">03° 35' N<br>98° 40' E</div>
+    </div>
+  </div>
+  <div class="welcome-footer"><span>APEX//RACING — SMI PROJECT</span><span>READY WHEN YOU ARE <b>●</b></span></div>
+  <div class="how-panel" id="howPanel" hidden>
+    <button class="panel-close" id="closeHow" aria-label="Tutup">×</button>
+    <div class="eyebrow">DRIVER BRIEFING</div><h2>Kontrol & panduan</h2>
+    <div class="brief-grid">
+      <p><b>W / ↑</b><span>Gas</span></p><p><b>S / ↓</b><span>Rem</span></p>
+      <p><b>A / ←</b><span>Belok kiri</span></p><p><b>D / →</b><span>Belok kanan</span></p>
+    </div>
+    <p class="brief-note">Garis hijau menunjukkan area yang memungkinkan kecepatan lebih tinggi, sedangkan merah menandakan area untuk mengurangi kecepatan. Mode audio memberikan aba-aba tikungan dan bunyi peringatan stereo saat mendekati tepi lintasan.</p>
+    <button class="menu-primary" id="briefStart">SIAP, MULAI <span>↗</span></button>
+  </div>
+</section>
+<main id="gameApp">
+<header class="game-header">
+  <div class="brand-mark"><span class="brand-symbol">A</span><div><h1>APEX<span>//</span>RACING</h1><small>THE RACING LINE EXPERIMENT</small></div></div>
+  <div class="header-meta"><span class="live-dot"></span> SMI LAB <b>•</b> BUILD 04</div>
+</header>
+<p class="intro-copy">Eksperimen interaktif untuk menguji pengaruh panduan visual, audio, dan kombinasi keduanya terhadap performa berkendara.</p>
+<p>Uji efek media panduan (visual, audio, gabungan) pada performa menyetir. Racing line dihitung otomatis (optimasi jalur terpendek + profil kecepatan), bukan digambar manual.</p>
+<section class="setup-panel"><div class="section-kicker">01 / RACE CONFIGURATION</div><h2 class="section-title">Atur sesi balapan</h2><div class="row"><label>ID pemain<input id="pid" placeholder="P01" maxlength="24"></label>
+<label>Lintasan<select id="track"><option value="panjang">Panjang (asli)</option><option value="oval">Oval cepat</option><option value="teknis">Teknis</option></select></label>
+<label>Media panduan<select id="mode"><option value="OFF">OFF — tanpa panduan</option><option value="V">V — garis visual berwarna</option><option value="A">A — audio saja</option><option value="VA">VA — visual + audio</option></select></label>
+<label>Mobil<select id="car"><option value="seimbang">Seimbang</option><option value="kencang">Kencang (lambat belok)</option><option value="lincah">Lincah (lebih pelan)</option></select></label>
+<label>Warna<input type="color" id="col" value="#69bbff"></label>
+<label>Lawan bot<input type="checkbox" id="opp"></label>
+<label>Level bot<select id="lv"><option value="0.85">Mudah</option><option value="0.95" selected>Sedang</option><option value="1.03">Sulit</option></select></label>
+<label>Latihan<input type="checkbox" id="prac"></label>
+<button class="p" id="start">MULAI BALAPAN ↗</button><button id="reset" disabled>BATAL</button></div></section>
+<p id="ord"></p>
+<section class="telemetry-panel"><div class="section-kicker">02 / LIVE TELEMETRY</div><div class="row st"><div><small>Waktu (s)</small><strong id="time">0.00</strong></div><div><small>Kecepatan</small><strong id="speed">0</strong></div><div><small>Checkpoint</small><strong id="check">0/3</strong></div><div><small>Keluar lintasan</small><strong id="off">0</strong></div><div><small>Bot (s)</small><strong id="bt">—</strong></div></div>
+</section><section class="track-panel"><div class="section-kicker">03 / CIRCUIT VIEW</div><canvas id="game" width="1440" height="900" aria-label="Arena balap 2D"></canvas>
+<p id="status" role="status">Masukkan ID, pilih pengaturan, lalu Mulai.</p>
+<p class="control-hint"><b>Kontrol:</b> ↑/W gas, ↓/S rem, ←→/AD belok. Visual: hijau = boleh kencang, merah = pelan/rem. Audio: aba-aba tikungan (bahasa Indonesia) dan bip stereo yang makin cepat mendekati tepi jalan (kiri/kanan sesuai sisi).</p></section>
+<div id="tlx" hidden><b>Kuesioner NASA-TLX singkat</b> (0–100) untuk putaran barusan<div id="tl"></div><button class="p" id="tsave">Simpan</button> <button id="tskip">Lewati</button></div>
+<h2>Riwayat</h2><div class="row"><button id="export">Ekspor CSV</button><button id="clear">Hapus riwayat</button></div>
+<div class="sc"><table><thead><tr><th>ID</th><th>Lintasan</th><th>Mode</th><th>Mobil</th><th>Bot</th><th>Waktu</th><th>Keluar</th><th>Di luar (s)</th><th>Bot (s)</th><th>Hasil</th><th>TLX</th></tr></thead><tbody id="res"></tbody></table></div>
+<p class="protocol-note"><b>Protokol:</b> satu PC/keyboard dan mobil yang sama untuk semua kondisi; 1 putaran latihan per lintasan; urutan 4 kondisi mengikuti Latin square seimbang (muncul setelah ID diisi); isi NASA-TLX setiap selesai. Data disimpan lokal dan bisa diekspor CSV.</p>
+
+<section class="credits-panel">
+  <div><div class="section-kicker">04 / PROJECT CREDITS</div><h2>Built for the next apex.</h2><p>Eksperimen Sistem Media Interaktif</p></div>
+  <div class="credits-right"><span>DEVELOPMENT TEAM</span><strong>KELOMPOK KIMINAWOWO</strong><small>Visual, audio, dan elemen lintasan dibuat secara prosedural di dalam file HTML.</small></div>
+</section>
+<footer class="site-footer"><span>APEX//RACING © SMI PROJECT</span><span>DESIGNED & DEVELOPED BY KELOMPOK KIMINAWOWO</span></footer>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id),cv=$('game'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,cR=10,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const TR={panjang:{road:86,c:[[200,120],[550,105],[900,120],[1200,110],[1320,240],[1290,435],[1150,500],[1250,675],[1120,800],[930,780],[800,600],[650,560],[530,680],[440,795],[240,800],[115,680],[130,500],[270,390],[270,255],[120,240]]},
+oval:{road:96,c:[[300,200],[720,140],[1140,200],[1310,450],[1140,700],[720,760],[300,700],[130,450]]},
+teknis:{road:70,c:[[150,150],[500,120],[700,250],[950,130],[1300,160],[1330,400],[1100,480],[1300,650],[1100,800],[800,720],[600,820],[300,780],[160,600],[400,520],[250,350]]}};
+const CARS={seimbang:{acc:155,vm:240,tn:2.7},kencang:{acc:175,vm:265,tn:2.3},lincah:{acc:140,vm:220,tn:3.2}};
+const MODES={OFF:[0,0],V:[1,0],A:[0,1],VA:[1,1]},ORD=[['OFF','V','VA','A'],['V','A','OFF','VA'],['A','VA','V','OFF'],['VA','OFF','A','V']];
+const TL=['Tuntutan mental','Tuntutan fisik','Tuntutan waktu','Performa (0=sangat baik)','Usaha','Frustrasi'],KEY='smi-racing-line-v3';
+function cat(a,b,c,d,t){return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t)}
+function build(T){const c=T.c,raw=[];c.forEach((b,i)=>{const a=c[(i+c.length-1)%c.length],e=c[(i+1)%c.length],d=c[(i+2)%c.length];for(let j=0;j<48;j++){const t=j/48;raw.push({x:cat(a[0],b[0],e[0],d[0],t),y:cat(a[1],b[1],e[1],d[1],t)})}});
+const cum=[0];raw.forEach((a,i)=>{const b=raw[(i+1)%raw.length];cum.push(cum[i]+Math.hypot(b.x-a.x,b.y-a.y))});
+const L=cum[cum.length-1],n=Math.ceil(L/8),p=[];for(let i=0,j=0;i<n;i++){const d=i*L/n;while(cum[j+1]<d)j++;const a=raw[j],b=raw[(j+1)%raw.length],t=(d-cum[j])/(cum[j+1]-cum[j]);p.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t})}
+T.pts=p;T.N=n;T.cp=[n>>2,n>>1,Math.floor(3*n/4),0];
+T.nm=p.map((q,i)=>{const a=p[(i+n-1)%n],b=p[(i+1)%n],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy);return{x:-dy/l,y:dx/l}});
+// Racing line: relaksasi jalur terpendek dalam batas lebar jalan (margin 9px untuk pemain manusia)
+const lim=T.road/2-cR-9,o=new Array(n).fill(0),Q=i=>{i=(i+n)%n;return{x:p[i].x+T.nm[i].x*o[i],y:p[i].y+T.nm[i].y*o[i]}};
+for(let it=0;it<500;it++){const nw=o.map((v,i)=>{const a=Q(i-1),b=Q(i+1),t=((a.x+b.x)/2-p[i].x)*T.nm[i].x+((a.y+b.y)/2-p[i].y)*T.nm[i].y;return cl(v+.5*(t-v),-lim,lim)});nw.forEach((v,i)=>o[i]=v)}
+T.q=p.map((_,i)=>Q(i));const k=[],sg=[];T.q.forEach((_,i)=>{const a=Q(i-1),b=Q(i),c2=Q(i+1),ax=b.x-a.x,ay=b.y-a.y,bx=c2.x-b.x,by=c2.y-b.y,cr=ax*by-ay*bx;k.push(2*Math.abs(cr)/(Math.hypot(ax,ay)*Math.hypot(bx,by)*Math.hypot(c2.x-a.x,c2.y-a.y)||1));sg.push(Math.sign(cr))});
+T.k=k.map((_,i)=>{let s=0;for(let d=-2;d<=2;d++)s+=k[(i+d+n)%n];return s/5});T.sg=sg.map((_,i)=>{let s=0;for(let d=-4;d<=4;d++)s+=sg[(i+d+n)%n];return Math.sign(s)})}
+function prof(T,C){const n=T.N,v=T.k.map(k=>Math.min(C.vm*.97,.72*C.tn/Math.max(k,1e-4)));
+for(let r=0;r<2;r++){for(let i=0;i<2*n;i++){const a=i%n,b=(a+1)%n;v[b]=Math.min(v[b],Math.sqrt(v[a]*v[a]+2*(C.acc-40)*8))}for(let i=2*n;i>0;i--){const a=i%n,b=(a+n-1)%n;v[b]=Math.min(v[b],Math.sqrt(v[a]*v[a]+2*200*8))}}
+T.v=v;T.cn=[];for(let i=0;i<n;i++){if(v[i]>=C.vm*.85)continue;let m=true;for(let d=-10;d<=10;d++){const w=v[(i+d+n)%n];if(w<v[i]||(d<0&&w===v[i]))m=false}if(m)T.cn.push({i,v:v[i],s:T.sg[i]})}}
+let T,C,car,bot,opp=false,active=false,el=0,off=0,offT=0,wasOff=false,run={},last=performance.now(),hist=[],bg0,bg1,ann=new Set(),pend=-1,botT=null,AC,bp,bpG,pan;
+const keys=new Set(),valid=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD']);
+try{const s=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(s))hist=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(hist));return true}catch(e){return false}};
+function near(x,y){const p=T.pts,N=T.N;let m=1e18,idx=0,lat=0;for(let i=0;i<N;i++){const a=p[i],b=p[(i+1)%N],dx=b.x-a.x,dy=b.y-a.y,t=cl(((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy),0,1),ex=x-a.x-t*dx,ey=y-a.y-t*dy,d=ex*ex+ey*ey;if(d<m){m=d;idx=i;lat=ex*T.nm[i].x+ey*T.nm[i].y}}return{d:Math.sqrt(m),i:idx,lat}}
+function phys(c,inp,dt){const off=near(c.x,c.y).d>T.road/2-cR;c.v+=((inp.t?C.acc:0)-(inp.b?255:0)-(inp.t?15:55))*dt;c.v=Math.max(0,Math.min(off?90:C.vm,c.v));c.a+=inp.s*C.tn*Math.min(1,c.v/65)*dt;c.x=cl(c.x+Math.cos(c.a)*c.v*dt,16,W-16);c.y=cl(c.y+Math.sin(c.a)*c.v*dt,16,H-16);return near(c.x,c.y)}
+function prog(e,n,off){const N=T.N,adv=(n.i-e.pi+N)%N,tg=(T.cp[e.cp]-e.pi+N)%N;let f=false;if(!off&&adv>0&&adv<=5&&tg>0&&tg<=adv){e.cp++;if(e.cp===4)f=true}e.pi=n.i;return f}
+function botIn(){const N=T.N,la=Math.ceil((14+bot.v*.22)/8),q=T.q[(bot.pi+la)%N];let d=Math.atan2(q.y-bot.y,q.x-bot.x)-bot.a;d=Math.atan2(Math.sin(d),Math.cos(d));let tv=1e9;for(let k=0;k<4;k++)tv=Math.min(tv,T.v[(bot.pi+k)%N]);tv*=run.sk;return{t:bot.v<tv,b:bot.v>tv+10,s:cl(d*3,-1,1)}}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=1.5;speechSynthesis.speak(u)}catch(e){}}
+function audioOn(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();bp=AC.createOscillator();bp.type='square';bpG=AC.createGain();bpG.gain.value=0;bp.connect(bpG);if(AC.createStereoPanner){pan=AC.createStereoPanner();bpG.connect(pan).connect(AC.destination)}else bpG.connect(AC.destination);bp.start()}AC.resume()}
+function audio(n,lim,now){const r=Math.abs(n.lat)/lim;bpG.gain.value=r>.65&&Math.sin(now*(.01+.03*r))>0?.08:0;bp.frequency.value=650+500*r;if(pan)pan.pan.value=cl(n.lat/lim,-1,1);
+const lead=Math.ceil((car.v*1.7+30)/8);for(const c of T.cn){if(ann.has(c.i))continue;const d=(c.i-n.i+T.N)%T.N;if(d>0&&d<=lead){ann.add(c.i);say((c.s>0?'Kanan ':'Kiri ')+(c.v<90?'tajam':c.v<150?'sedang':'landai')+(car.v>c.v+25?', rem':''))}}}
+function gate(g,i,fin){const p=T.pts[i],q=T.pts[(i+1)%T.N],a=Math.atan2(q.y-p.y,q.x-p.x);g.save();g.translate(p.x,p.y);g.rotate(a);const h=T.road/2;if(fin){for(let r=0;r<8;r++)for(let j=0;j<2;j++){g.fillStyle=(r+j)%2?'#17232b':'#ecf2ef';g.fillRect(-8+j*8,-h+r*(h/4),8,h/4)}g.fillStyle='#fff';g.font='bold 13px system-ui';g.fillText('START →',-16,-h-8)}else{g.fillStyle='#c0cbd0';g.fillRect(-2,-h,4,10);g.fillRect(-2,h-10,4,10);g.font='12px system-ui';g.fillText('CP '+(T.cp.indexOf(i)+1),-15,-h-6)}g.restore()}
+const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
+function bake(){bg0=mk();bg1=mk();[[bg0,0],[bg1,1]].forEach(([c,l])=>{const g=c.getContext('2d');g.fillStyle='#284b37';g.fillRect(0,0,W,H);g.fillStyle='#2c513b';for(let x=0;x<W;x+=80)for(let y=0;y<H;y+=80)if((x/80+y/80)%2===0)g.fillRect(x,y,80,80);
+[[T.road+10,'#e0e3db'],[T.road+4,'#a3a9a5'],[T.road,'#343e45']].forEach(([w,col])=>{g.beginPath();T.pts.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.closePath();g.lineWidth=w;g.strokeStyle=col;g.lineJoin=g.lineCap='round';g.stroke()});
+if(l){const lo=Math.min(...T.v),hi=Math.max(...T.v);g.lineWidth=4;T.q.forEach((a,i)=>{const b=T.q[(i+1)%T.N];g.strokeStyle='hsl('+(((T.v[i]-lo)/(hi-lo||1))*120|0)+',90%,55%)';g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()})}
+T.cp.slice(0,3).forEach(i=>gate(g,i));gate(g,0,1)})}
+function drawCar(e,col){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.a);ctx.fillStyle='#101820';[[-10,-10],[6,-10],[-10,5],[6,5]].forEach(([x,y])=>ctx.fillRect(x,y,7,5));ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(-15,-7,30,14,4);ctx.fill();ctx.fillStyle='#173343';ctx.fillRect(1,-5,6,10);ctx.fillStyle='#f3f9ff';ctx.fillRect(11,-5,3,3);ctx.fillRect(11,2,3,3);ctx.restore()}
+function draw(){const m=active?run.mode:$('mode').value;ctx.drawImage(MODES[m][0]?bg1:bg0,0,0);if(opp)drawCar(bot,'#ff9f43');drawCar(car,$('col').value)}
+function stats(){$('time').textContent=el.toFixed(2);$('speed').textContent=Math.round(car.v);$('check').textContent=Math.min(car.cp,3)+'/3';$('off').textContent=off;$('bt').textContent=botT===null?'—':botT.toFixed(2)}
+function init(){opp=$('opp').checked;T=TR[$('track').value];if(!T.pts)build(T);C=CARS[$('car').value];prof(T,C);bake();const p=T.pts[0],a0=Math.atan2(T.pts[1].y-p.y,T.pts[1].x-p.x),n=T.nm[0],o=opp?13:0;
+car={x:p.x-n.x*o,y:p.y-n.y*o,a:a0,v:0,cp:0,pi:0};bot={x:p.x+n.x*o,y:p.y+n.y*o,a:a0,v:0,cp:0,pi:0};el=off=offT=0;wasOff=false;botT=null;keys.clear();ann.clear();stats();draw()}
+const LK=['start','mode','pid','track','car','opp','lv','col','prac'];
+function lock(f){LK.forEach(i=>$(i).disabled=f);$('reset').disabled=!f}
+const down=(...c)=>c.some(x=>keys.has(x));
+function start(){if(active)return;const id=$('pid').value.trim();if(!id){$('status').textContent='Masukkan ID pemain terlebih dahulu.';$('pid').focus();return}
+init();const lv=$('lv');run={id,mode:$('mode').value,tk:$('track').value,car:$('car').value,sk:+lv.value,lv:lv.selectedOptions[0].text,au:MODES[$('mode').value][1]};if(run.au)audioOn();
+active=true;last=performance.now();lock(true);$('tlx').hidden=true;$('status').textContent='Berjalan — mode '+run.mode+(opp?' vs bot '+run.lv:'')+'.';$('start').blur()}
+function cancel(m){active=false;lock(false);try{speechSynthesis.cancel()}catch(e){}if(bpG)bpG.gain.value=0;init();$('status').textContent=m||'Sesi dibatalkan. Data tidak disimpan.'}
+function finish(){active=false;keys.clear();car.v=0;lock(false);if(bpG)bpG.gain.value=0;try{speechSynthesis.cancel()}catch(e){}
+const win=!opp||botT===null||el<botT,r={id:run.id,tk:run.tk,mode:run.mode,car:run.car,opp:opp?run.lv:'',time:+el.toFixed(3),off,offT:+offT.toFixed(3),bot:botT===null?'':+botT.toFixed(3),win:opp?(win?'menang':'kalah'):'',tlx:null,date:new Date().toISOString()};
+let m='Selesai! '+el.toFixed(2)+' detik, keluar lintasan '+off+'×.'+(opp?(win?' Kamu mengalahkan bot.':' Bot lebih cepat.'):'');
+if($('prac').checked)m+=' (latihan, tidak dicatat)';else{hist.push(r);pend=hist.length-1;if(!save())m+=' Ekspor CSV sebelum menutup halaman.';$('tlx').hidden=false}
+render();$('status').textContent=m;stats()}
+function step(dt,now){el+=dt;const lim=T.road/2-cR,n=phys(car,{t:down('ArrowUp','KeyW'),b:down('ArrowDown','KeyS'),s:+down('ArrowRight','KeyD')-+down('ArrowLeft','KeyA')},dt),no=n.d>lim;
+if(no){offT+=dt;if(!wasOff)off++}wasOff=no;
+if(opp&&botT===null){const bn=phys(bot,botIn(),dt);if(prog(bot,bn,bn.d>lim)){botT=el;bot.v=0}}
+if(run.au)audio(n,lim,now);if(prog(car,n,no)){finish();return}stats()}
+function frame(now){const dt=Math.min((now-last)/1000,.05);last=now;if(active)step(dt,now);draw();requestAnimationFrame(frame)}
+function render(){const b=$('res');b.replaceChildren();if(!hist.length){const c=b.insertRow().insertCell();c.colSpan=11;c.textContent='Belum ada hasil.';return}
+hist.forEach(r=>{const w=r.tlx?(r.tlx.reduce((a,v)=>a+v,0)/6).toFixed(0):'';const row=b.insertRow();[r.id,r.tk,r.mode,r.car,r.opp,r.time,r.off,r.offT,r.bot,r.win,w].forEach(v=>row.insertCell().textContent=v??'')})}
+const csvCell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+$('export').onclick=()=>{if(!hist.length){$('status').textContent='Belum ada data.';return}
+const rows=[['participant','track','trajectory','car','bot_level','lap_seconds','off_count','off_seconds','bot_seconds','result',...TL.map((_,i)=>'tlx'+(i+1)),'tlx_mean','date'],...hist.map(r=>[r.id,r.tk,r.mode,r.car,r.opp,r.time,r.off,r.offT,r.bot,r.win,...(r.tlx||['','','','','','']),r.tlx?(r.tlx.reduce((a,v)=>a+v,0)/6).toFixed(1):'',r.date])];
+const u=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='racing-line-v3.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('clear').onclick=()=>{if(active)return;hist=[];save();render();$('tlx').hidden=true};
+$('tl').innerHTML=TL.map(t=>'<label>'+t+': <output>50</output><input type="range" min="0" max="100" value="50" oninput="this.previousElementSibling.value=this.value"></label>').join('');
+$('tsave').onclick=()=>{if(hist[pend])hist[pend].tlx=[...document.querySelectorAll('#tl input')].map(i=>+i.value);save();render();$('tlx').hidden=true};$('tskip').onclick=()=>{$('tlx').hidden=true};
+$('pid').oninput=()=>{const id=$('pid').value,n=parseInt(id.replace(/\D/g,''))||[...id].reduce((s,c)=>s+c.charCodeAt(0),0);$('ord').textContent=id?'Urutan kondisi (Latin square seimbang, grup '+(n%4+1)+'): '+ORD[n%4].join(' → '):''};
+$('start').onclick=start;$('reset').onclick=()=>cancel();['track','car','opp'].forEach(i=>$(i).onchange=init);$('mode').onchange=draw;$('col').oninput=draw;
+addEventListener('keydown',e=>{if(active&&valid.has(e.code)){e.preventDefault();keys.add(e.code)}});addEventListener('keyup',e=>keys.delete(e.code));
+addEventListener('blur',()=>{keys.clear();if(active)cancel('Sesi dibatalkan karena jendela kehilangan fokus.')});document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)cancel('Sesi dibatalkan karena tab berpindah.')});
+init();render();
+const welcome=$('welcome'),gameApp=$('gameApp');
+$('enterGame').onclick=()=>{welcome.hidden=true;gameApp.scrollIntoView({behavior:'smooth'});$('pid').focus()};
+$('briefStart').onclick=()=>{welcome.hidden=true;gameApp.scrollIntoView({behavior:'smooth'});$('pid').focus()};
+$('howToPlay').onclick=()=>{$('howPanel').hidden=false};
+$('closeHow').onclick=()=>{$('howPanel').hidden=true};
+requestAnimationFrame(frame);
+</script></body></html>
