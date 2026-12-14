@@ -1,0 +1,7 @@
+﻿"participant","experiment_id","session_no","order_group","track","trajectory","car","practice_laps_completed","questionnaire_scale","lap_seconds","off_count","off_seconds","control_easy_1_5","comfort_1_5","satisfaction_1_5","track_understanding_1_5","visual_assist_helpful_1_5","audio_assist_helpful_1_5","experience_mean_1_5","date","experiment_complete"
+"Thomi","mxmz0wu7-8obch70","1","3","panjang","V","standar","2","1-5 (user experience agreement)","17.634","0","0","3","3","3","3","3","","3.00","2026-12-14T07:49:25.258Z","yes"
+"Thomi","mxmz0wu7-8obch70","2","3","panjang","OFF","standar","2","1-5 (user experience agreement)","17.245","0","0","3","3","3","3","","","3.00","2026-12-14T07:49:43.517Z","yes"
+"Thomi","mxmz0wu7-8obch70","3","3","panjang","VA","standar","2","1-5 (user experience agreement)","18.193","1","0.008","3","3","3","3","3","3","3.00","2026-12-14T07:50:02.275Z","yes"
+"Thomi","mxmz0wu7-8obch70","4","3","oval","OFF","standar","2","1-5 (user experience agreement)","13.179","0","0","3","3","3","3","","","3.00","2026-12-14T07:50:16.092Z","yes"
+"Thomi","mxmz0wu7-8obch70","5","3","oval","VA","standar","2","1-5 (user experience agreement)","12.852","0","0","3","3","3","3","3","3","3.00","2026-12-14T07:50:29.484Z","yes"
+"Thomi","mxmz0wu7-8obch70","6","3","oval","V","standar","2","1-5 (user experience agreement)","26.64","2","1.308","3","3","3","3","3","","3.00","2026-12-14T07:50:56.992Z","yes"

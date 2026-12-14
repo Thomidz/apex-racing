@@ -1,0 +1,7 @@
+﻿"participant","experiment_id","session_no","order_group","track","trajectory","car","practice_laps_completed","questionnaire_scale","lap_seconds","off_count","off_seconds","workload_mental_1_5","workload_physical_1_5","workload_temporal_1_5","workload_performance_dissatisfaction_1_5","workload_effort_1_5","workload_frustration_1_5","workload_mean_1_5","date","experiment_complete"
+"Thomi","mxmylpev-0dftef7","1","3","panjang","V","standar","2","1-5 (adapted NASA-TLX)","19.901","3","1.783","3","2","3","4","2","3","2.83","2026-12-14T07:37:37.142Z","yes"
+"Thomi","mxmylpev-0dftef7","2","3","panjang","OFF","standar","2","1-5 (adapted NASA-TLX)","18.959","2","0.808","3","3","3","3","3","3","3.00","2026-12-14T07:37:56.767Z","yes"
+"Thomi","mxmylpev-0dftef7","3","3","panjang","VA","standar","2","1-5 (adapted NASA-TLX)","18.564","1","0.017","3","3","3","3","3","3","3.00","2026-12-14T07:38:16.683Z","yes"
+"Thomi","mxmylpev-0dftef7","4","3","oval","OFF","standar","2","1-5 (adapted NASA-TLX)","13.23","0","0","3","4","3","4","4","4","3.67","2026-12-14T07:38:30.750Z","yes"
+"Thomi","mxmylpev-0dftef7","5","3","oval","VA","standar","2","1-5 (adapted NASA-TLX)","13.662","1","0.525","1","4","3","4","4","4","3.33","2026-12-14T07:38:45.550Z","yes"
+"Thomi","mxmylpev-0dftef7","6","3","oval","V","standar","2","1-5 (adapted NASA-TLX)","13.582","1","0.367","1","4","2","5","4","4","3.33","2026-12-14T07:39:00.142Z","yes"
